@@ -19,7 +19,9 @@ SERVE_DIR = ./public
 # TARGET = http://127.0.0.1:11435
 
 # --- the basics ---
-PORT = 8787
+PORT = 8790
+# Club Management (--manage) port, local only. Optional; default 8888. --port overrides.
+MANAGE_PORT = 8888
 BIND = 127.0.0.1
 TTL = 86400
 VIPLIST = ./viplist.txt

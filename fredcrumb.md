@@ -1,5 +1,9 @@
 # fredcrumb — dev-project-bouncer
 
+ports used= 8790 (gate; moved from 8787 2026-11-23), 8789 (Bouncer #2 dropwire gate), 8888 (--manage Club Management, default since 2026-11-23; MANAGE_PORT in bouncer.conf)
+
+Rule (2026-11-23, all Grok Bot bots): claim a row here BEFORE binding any port, and change the project's own configs, scripts, and docs too; port-master does not propagate by itself. Throwaway human-visual pages (e.g. Labubu's) use only 8100–8199, which never get rows. See ~/Desktop/Need2Know/port-master.md.
+
 **SHQL (ShorthandQL)** — the command language and agent ruleset for this project.
 - If the task involves SHQL: read the ACTIVE binder first — `shql-binder-v1.3b/SHQL-v1.3b.md`. The binder is the authority, not memory or these notes.
 - Per-command how-tos live in `shql-binder-v1.3b/help-files/`.

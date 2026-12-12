@@ -28,7 +28,7 @@ The night, in three beats:
 
 Setup (three writers, one contract — bouncer.conf):
 
-    human:   python3 bouncer.py --manage     # Club Management, local only
+    human:   python3 bouncer.py --manage     # Club Management, local only (127.0.0.1:8888)
     AI:      read docs/AI-Setup-Directions.md, then write bouncer.conf
              + viplist.txt directly (the AI is the wizard)
     terminal: cp bouncer.conf.example bouncer.conf   # then edit it
@@ -1299,7 +1299,7 @@ def build_manage_page(cfg_path):
     page = page.replace("__PROXY_CHECKED__", "checked" if mode == "proxy" else "")
     page = page.replace("__SERVE_DIR__", html.escape(g("serve_dir", "./public")))
     page = page.replace("__TARGET__", html.escape(g("target", "")))
-    page = page.replace("__PORT__", html.escape(g("port", "8787")))
+    page = page.replace("__PORT__", html.escape(g("port", "8790")))
     page = page.replace("__BIND__", html.escape(g("bind", "127.0.0.1")))
     page = page.replace("__TTL__", html.escape(g("ttl", "86400")))
     page = page.replace("__VIPLIST__", html.escape(viplist_path))
@@ -1416,7 +1416,7 @@ class ManageHandler(BaseHTTPRequestHandler):
             # break parsing, so collapse it to one line (SVG ignores it).
             # A path to a .svg file avoids the question entirely.
             "CLUB_LOGO": " ".join(fv("club_logo", "").split()),
-            "PORT": fv("port", "8787") or "8787",
+            "PORT": fv("port", "8790") or "8790",
             "BIND": fv("bind", "127.0.0.1") or "127.0.0.1",
             "TTL": fv("ttl", "86400") or "86400",
             "VIPLIST": viplist_path,
@@ -1547,7 +1547,7 @@ def main():
                     help="proxy mode: forward authed VIPs here, e.g. http://127.0.0.1:11435")
     ap.add_argument("--serve", default=None,
                     help="serve mode: serve this static folder to authed VIPs (one door)")
-    ap.add_argument("--port", type=int, default=None, help="port bouncer listens on")
+    ap.add_argument("--port", type=int, default=None, help="port bouncer listens on (gate: bouncer.conf PORT, default 8790; with --manage: MANAGE_PORT, default 8888)")
     ap.add_argument("--bind", default=None, help="interface to bind")
     ap.add_argument("--viplist", default=None,
                     help="VIP phrase file: 'label phrase' per line")
@@ -1572,7 +1572,7 @@ def main():
     ap.add_argument("--rickroll", default=None,
                     help="joke door: on/off — the rickroll phrase mints locked wristbands (default: on)")
     ap.add_argument("--manage", action="store_true",
-                    help="Club Management: local-only web setup (127.0.0.1, never tunnel it)")
+                    help="Club Management: local-only web setup (127.0.0.1:8888 by default, never tunnel it)")
     cli = ap.parse_args()
 
     if cli.manage:
@@ -1584,7 +1584,7 @@ def main():
                 cfg = load_config(cli.config)
             except SystemExit:
                 pass
-        port = cli.port or int(cfg.get("PORT", 8787))
+        port = cli.port or int(cfg.get("MANAGE_PORT", 8888))
         run_manage(cli.config, port)
         return
 
@@ -1611,7 +1611,7 @@ def main():
     # ── SETUP: SAFE TO CHANGE ────────────────────────────────
     # Defaults. Prefer bouncer.conf over editing these — the file is the
     # setup sheet, this is the fallback.
-    args.port = int(pick(cli.port, "port", 8787))
+    args.port = int(pick(cli.port, "port", 8790))
     args.bind = pick(cli.bind, "bind", "127.0.0.1")
     args.viplist = pick(cli.viplist, "viplist")
     args.ttl = int(pick(cli.ttl, "ttl", 86400))

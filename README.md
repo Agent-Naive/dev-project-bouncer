@@ -1,4 +1,4 @@
-# The Bouncer 🌀
+# The Bouncer
 
 *Put a bouncer on your tunnel.*
 

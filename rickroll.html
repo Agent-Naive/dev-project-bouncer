@@ -1,0 +1,58 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>you've been rickrolled &mdash; the bouncer</title>
+<style>
+body{background:#0d0d0f;color:#e8e8ea;font-family:system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0}
+.club{text-align:center;padding:2rem;max-width:34rem}
+.spiral{font-size:2.5rem;line-height:1}
+h1{font-size:1.9rem;margin:.6rem 0 .2rem}
+.tag{color:#999;font-size:.95rem;margin:.2rem 0 1.2rem}
+.video{position:relative;width:100%;aspect-ratio:16/9;border:1px solid #2c2c34;border-radius:12px;overflow:hidden;background:#000}
+#player{position:absolute;inset:0}
+#player iframe{width:100%;height:100%;border:0}
+.muted-note{font-size:.78rem;color:#666;margin:.6rem 0 0}
+.tip{margin:2.2rem auto 0;max-width:26rem}
+.tip .who{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:#666;margin:.5rem 0 .4rem}
+.tip .bubble{position:relative;background:#141419;border:1px solid #2c2c34;border-radius:12px;padding:.9rem 1.1rem;font-size:.88rem;line-height:1.6;color:#c9cdd4;text-align:left}
+.tip .bubble code{display:block;background:#0d0d10;border:1px solid #2c2c34;border-radius:8px;padding:.6rem .8rem;margin:.2rem 0;font-family:ui-monospace,monospace;font-size:.8rem;color:#e8e8ea;word-break:break-all;user-select:all}
+.tip .bubble a{color:#8a8f98;text-decoration:none;border-bottom:1px dotted #555}
+.foss{margin-top:1.4rem;font-size:.78rem;color:#666}
+.foss a{color:#8a8f98;text-decoration:none;border-bottom:1px dotted #555}
+</style></head>
+<body><div class="club">
+<div class="spiral">&#127758;</div>
+<h1>you've been rickrolled</h1>
+<p class="tag">the joke door &mdash; this wristband only opens this page. marketing, not the app.</p>
+<div class="video">
+<div id="player"></div>
+</div>
+<p class="muted-note">&#128263; playing muted &mdash; your browser's rule, not ours. speaker icon in the player for the full rick.</p>
+<div class="tip"><div class="who">jump gate</div><div class="bubble">Like the bouncer? Take him home:<br><br><code>curl -sSL https://raw.githubusercontent.com/Agent-Naive/dev-project-bouncer/main/bouncer.py -o bouncer.py</code><br><br>One file, stdlib only &mdash; read it before you run it.<br><br>Free and open-source &mdash; <a href="https://github.com/Agent-Naive/dev-project-bouncer">github.com/Agent-Naive/dev-project-bouncer</a></div></div>
+<p class="foss">free and open-source &mdash; <a href="https://github.com/Agent-Naive/dev-project-bouncer">github.com/Agent-Naive/dev-project-bouncer</a></p>
+</div>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+var player = null;
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player('player', {
+    host: 'https://www.youtube-nocookie.com',
+    videoId: 'dQw4w9WgXcQ',
+    width: '100%',
+    height: '100%',
+    playerVars: { autoplay: 1, mute: 1, rel: 0 },
+    events: {
+      onReady: function (e) {
+        try { e.target.mute(); e.target.playVideo(); } catch (err) {}
+      }
+    }
+  });
+}
+// If the API never loads, leave a door open to the video itself.
+setTimeout(function () {
+  if (!player) {
+    document.getElementById('player').innerHTML =
+      '<p style="padding:3rem 1rem"><a style="color:#c9a227" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">watch on YouTube</a></p>';
+  }
+}, 5000);
+</script>
+</body></html>

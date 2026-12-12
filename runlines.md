@@ -15,7 +15,7 @@ docs/AI-Setup-Directions.md), Club Management below, or the terminal.
 ## Club Management (local setup — never tunnel)
 
 ```
-python3 bouncer.py --manage   # back office on 127.0.0.1:8787
+python3 bouncer.py --manage   # back office on 127.0.0.1:8888 (default; MANAGE_PORT in bouncer.conf or --port overrides)
 ```
 
 Opens a form in your browser that writes `bouncer.conf` + `viplist.txt`.
@@ -36,11 +36,11 @@ python3 bouncer.py
 The night, in three beats: the line (branded gate `/`) → the doors
 (`/enter`, "you're on the list, {label}") → the club (your app at `/`).
 
-Flags: `--serve DIR` · `--target URL` · `--viplist` · `--port` (8787) ·
+Flags: `--serve DIR` · `--target URL` · `--viplist` · `--port` (8790) ·
 `--bind` (127.0.0.1) · `--ttl` seconds (86400) · `--audit-log` path (stdout) ·
 `--attempt-log` path (JSON-lines knock log, off by default) ·
 `--burned` path (spent-labels file, ./burned.txt) ·
-`--club-name` · `--club-logo` · `--accent` · `--admin-phrase` (owner's pass — mints grants that never burn) · `--manage` (Club Management).
+`--club-name` · `--club-logo` · `--accent` · `--admin-phrase` (owner's pass — mints grants that never burn) · `--manage` (Club Management, port 8888 unless MANAGE_PORT or --port).
 
 ## Compile check (before every restart)
 
@@ -54,18 +54,18 @@ gate is still running. When: after ANY edit to bouncer.py, before you restart.
 ## Restart the gate
 
 ```
-lsof -ti:8787 | xargs kill; python3 bouncer.py
+lsof -ti:8790 | xargs kill; python3 bouncer.py
 ```
 
 Why: picks up code and config changes. The `lsof` kill is the macOS-safe way
-(Linux: `fuser -k 8787/tcp`). When: after edits, config saves, or phrase
+(Linux: `fuser -k 8790/tcp`). When: after edits, config saves, or phrase
 changes. Note: restarting wipes all live grants — the kill switch. Burned
 phrases stay burned; the owner's pass never burns, so just knock again.
 
 ## Knock test from the Mac (no phone needed)
 
 ```
-cd /Users/agent-naive/dev-project-bouncer && PHRASE=$(grep ADMIN_PHRASE bouncer.conf | cut -d= -f2 | xargs) && curl -s -c /tmp/jar -o /dev/null -D - -X POST --data-urlencode "phrase=$PHRASE" http://127.0.0.1:8787/ | head -3
+cd /Users/agent-naive/dev-project-bouncer && PHRASE=$(grep ADMIN_PHRASE bouncer.conf | cut -d= -f2 | xargs) && curl -s -c /tmp/jar -o /dev/null -D - -X POST --data-urlencode "phrase=$PHRASE" http://127.0.0.1:8790/ | head -3
 ```
 
 Why: proves the gate grants end-to-end without a second device. A `302` to
@@ -74,11 +74,11 @@ every restart, before you trust the gate. Uses the owner's pass so no VIP
 phrase burns. Then check the doors:
 
 ```
-curl -s -b /tmp/jar http://127.0.0.1:8787/enter | grep -o 'good evening[^<]*'
+curl -s -b /tmp/jar http://127.0.0.1:8790/enter | grep -o 'good evening[^<]*'
 ```
 
 Expect "good evening," (boss) or "you're on the list," (VIP). To see Poli in
-context, open http://127.0.0.1:8787 in the Mac's browser and knock there.
+context, open http://127.0.0.1:8790 in the Mac's browser and knock there.
 
 ## Check the burn state
 
@@ -118,7 +118,7 @@ The owner's pass needs no backup — it never burns.
 
 ```
 # The 🌀 step: bouncer runs first, tunnel points at bouncer — the ONLY tunnel.
-cloudflared tunnel --url http://localhost:8787 --protocol http2
+cloudflared tunnel --url http://localhost:8790 --protocol http2
 ```
 
 ## Kill the tunnel + gate
@@ -129,7 +129,7 @@ pkill -f "cloudflared tunnel"; pkill -f "[b]ouncer.py"
 # own, so pkill doesn't commit suicide. learned the hard way 2026-09-21.
 # (careful: your own shell command line can also match — fuser -k PORT/tcp
 # is the bulletproof kill on Linux, but macOS fuser has no -k: use
-# lsof -ti:8787 | xargs kill instead. learned 2026-09-21.)
+# lsof -ti:8790 | xargs kill instead. learned 2026-09-21.)
 # Restarting bouncer wipes all grants — the kill switch.
 # Burned phrases stay burned across restarts (burned.txt) — only a fresh
 # phrase re-arms a label.

@@ -357,3 +357,7 @@ switch) — one-shot phrases become usable again.
 - Invisible hit counter: every gate impression logs result="visit" in the attempt
   log (same file, same metadata-only rule) — poor-man's traffic stats, hidden
   from the visitor. No new flags; works with the existing ATTEMPT_LOG.
+
+## 2026-11-23 — port move (Commander)
+- Gate port moved 8787 -> 8790 (port-conflict fix; Dropwire listen.py #1 had 8787 first, terrarium TNV mirror also used it). Changed bouncer.conf, bouncer.conf.example, bouncer.py defaults, runlines.md, docs/SI-Setup-Directions.md, x-bouncer-ads, fredcrumb.md. Any cloudflared tunnel for the gate now uses `--url http://localhost:8790`. Bouncer #2 stays 8789, --manage stays 8888. Past entries above that say 8787 are history. Registry: ~/Desktop/Need2Know/port-master.md.
+- 2026-11-23 (later): `--manage` now defaults to 8888 (optional `MANAGE_PORT` in bouncer.conf; `--port` overrides). Before, it fell back to the conf PORT, i.e. the gate port. Gate stays on PORT = 8790.

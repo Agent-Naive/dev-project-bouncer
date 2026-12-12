@@ -1,0 +1,8 @@
+# BOUNCER VIP list — written by Club Management.
+# NEVER commit this file (gitignored).
+# 'label phrase' uses the house grant lifetime;
+# 'label ttl phrase' gives that VIP their own (seconds).
+joe velvet rope test one
+frank wristband test two
+Grok 86400 Grok is number one
+Rick joke Never Gonna Give You Up
